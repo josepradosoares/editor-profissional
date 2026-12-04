@@ -119,6 +119,7 @@ User=${APP_USER}
 Group=${APP_USER}
 WorkingDirectory=${INSTALL_DIR}
 Environment=NODE_ENV=development
+Environment=NODE_OPTIONS=--max-old-space-size=640
 Environment=BROWSER=none
 Environment=OPENCHATCUT_DATA_DIR=${DATA_DIR}
 Environment=OPENCHATCUT_SETTINGS_FILE=${DATA_DIR}/settings.env
@@ -126,6 +127,7 @@ EnvironmentFile=-${INSTALL_DIR}/.env.local
 ExecStart=/usr/bin/node ${INSTALL_DIR}/node_modules/vite/bin/vite.js --config config/vite.config.ts --host 127.0.0.1 --port ${APP_PORT} --strictPort
 Restart=always
 RestartSec=5
+OOMScoreAdjust=-500
 LimitNOFILE=65536
 
 [Install]
