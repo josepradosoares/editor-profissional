@@ -11,8 +11,8 @@ ENV DEBIAN_FRONTEND=noninteractive
 # tini:  PID 1 that forwards signals and reaps child processes
 # lib*:  runtime libraries for Remotion's headless Chromium (video export)
 # fonts: CJK, emoji, and Latin coverage for captions and rendered titles
-RUN apt-get update \
-  && apt-get install -y --no-install-recommends \
+RUN apt-get -o Acquire::ForceIPv4=true update \
+  && apt-get -o Acquire::ForceIPv4=true install -y --no-install-recommends \
     ca-certificates socat tini \
     libasound2 libatk-bridge2.0-0 libatk1.0-0 libcairo2 libcups2 libdbus-1-3 libdrm2 \
     libgbm1 libgomp1 libnss3 libpango-1.0-0 libxcomposite1 libxdamage1 libxfixes3 \

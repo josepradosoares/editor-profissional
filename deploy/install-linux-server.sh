@@ -47,6 +47,17 @@ if ! docker compose version >/dev/null 2>&1; then
   fi
 fi
 
+# Garante DNS funcional dentro dos containers (evita timeout de apt/npm em VMs cloud)
+if [[ ! -f /etc/docker/daemon.json ]]; then
+  mkdir -p /etc/docker
+  cat >/etc/docker/daemon.json <<'JSON'
+{
+  "dns": ["8.8.8.8", "1.1.1.1"]
+}
+JSON
+  systemctl restart docker
+fi
+
 echo "==> [3/6] Baixando/atualizando o projeto em ${INSTALL_DIR}..."
 if [[ -d "${INSTALL_DIR}/.git" ]]; then
   git -C "${INSTALL_DIR}" fetch origin
