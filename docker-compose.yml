@@ -8,7 +8,9 @@
 name: openchatcut
 services:
   openchatcut:
-    build: .
+    build:
+      context: .
+      network: host
     image: openchatcut:local
     container_name: openchatcut
     restart: unless-stopped

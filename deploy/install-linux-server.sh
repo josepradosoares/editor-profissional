@@ -47,9 +47,10 @@ if ! docker compose version >/dev/null 2>&1; then
   fi
 fi
 
-# Garante DNS funcional dentro dos containers (evita timeout de apt/npm em VMs cloud)
+# Garante ip_forward e DNS funcional dentro dos containers
+sysctl -w net.ipv4.ip_forward=1 >/dev/null 2>&1 || true
+mkdir -p /etc/docker
 if [[ ! -f /etc/docker/daemon.json ]]; then
-  mkdir -p /etc/docker
   cat >/etc/docker/daemon.json <<'JSON'
 {
   "dns": ["8.8.8.8", "1.1.1.1"]
