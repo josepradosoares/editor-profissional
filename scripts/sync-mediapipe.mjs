@@ -14,6 +14,7 @@ const WASM_DIR = join(PUBLIC_DIR, 'wasm');
 const WASM_FILES = [
   'vision_wasm_internal.js',
   'vision_wasm_internal.wasm',
+  'vision_wasm_module_internal.js',
   'vision_wasm_nosimd_internal.js',
   'vision_wasm_nosimd_internal.wasm',
 ];
@@ -67,7 +68,9 @@ if (!existsSync(WASM_SRC)) {
 }
 await mkdir(WASM_DIR, { recursive: true });
 for (const file of WASM_FILES) {
-  await copyFile(join(WASM_SRC, file), join(WASM_DIR, file));
+  const srcFile = join(WASM_SRC, file);
+  if (!existsSync(srcFile)) continue;
+  await copyFile(srcFile, join(WASM_DIR, file));
   process.stdout.write(`wasm: ${file}\n`);
 }
 for (const model of MODELS) await syncModel(model);

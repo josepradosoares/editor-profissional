@@ -10,12 +10,13 @@ import { ensureLocaleDict, localeDictReady, localeDicts } from './dictRegistry';
 
 export { ensureLocaleDict } from './dictRegistry';
 
-export type Locale = 'zh' | 'en' | 'it' | 'ru' | 'ko' | 'th';
+export type Locale = 'pt' | 'zh' | 'en' | 'it' | 'ru' | 'ko' | 'th';
 
-export const ALL_LOCALES: readonly Locale[] = ['zh', 'en', 'it', 'ru', 'ko', 'th'];
+export const ALL_LOCALES: readonly Locale[] = ['pt', 'zh', 'en', 'it', 'ru', 'ko', 'th'];
 
 const STORAGE_KEY = 'cc.locale';
 const DOCUMENT_LANG: Record<Locale, string> = {
+  pt: 'pt-BR',
   zh: 'zh-CN',
   en: 'en',
   it: 'it',
@@ -27,21 +28,23 @@ const DOCUMENT_LANG: Record<Locale, string> = {
 function systemLocale(): Locale {
   try {
     const tag = String(navigator.language ?? '').toLowerCase();
+    if (tag.startsWith('pt')) return 'pt';
     if (tag.startsWith('zh')) return 'zh';
     if (tag.startsWith('it')) return 'it';
     if (tag.startsWith('ru')) return 'ru';
     if (tag.startsWith('ko')) return 'ko';
     if (tag.startsWith('th')) return 'th';
-    return 'en';
+    if (tag.startsWith('en')) return 'en';
+    return 'pt';
   } catch {
-    return 'en';
+    return 'pt';
   }
 }
 
 function readInitial(): Locale {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored === 'zh' || stored === 'en' || stored === 'it' || stored === 'ru' || stored === 'ko' || stored === 'th') return stored;
+    if (stored === 'pt' || stored === 'zh' || stored === 'en' || stored === 'it' || stored === 'ru' || stored === 'ko' || stored === 'th') return stored;
   } catch {
     // Private mode / storage disabled → system language below.
   }
@@ -62,7 +65,8 @@ export function subscribeLocale(onChange: () => void): () => void {
   return () => { subscribers.delete(onChange); };
 }
 
-export function localeLanguageName(locale: Locale): 'Chinese' | 'English' | 'Italian' | 'Russian' | 'Korean' | 'Thai' {
+export function localeLanguageName(locale: Locale): 'Portuguese' | 'Chinese' | 'English' | 'Italian' | 'Russian' | 'Korean' | 'Thai' {
+  if (locale === 'pt') return 'Portuguese';
   if (locale === 'zh') return 'Chinese';
   if (locale === 'it') return 'Italian';
   if (locale === 'ru') return 'Russian';
