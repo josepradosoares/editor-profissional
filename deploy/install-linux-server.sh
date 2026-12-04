@@ -37,8 +37,14 @@ else
 fi
 
 if ! docker compose version >/dev/null 2>&1; then
-  apt-get update -y
-  apt-get install -y docker-compose-plugin
+  echo "==> [2/6] Instalando Docker Compose v2..."
+  if ! apt-get install -y docker-compose-v2 >/dev/null 2>&1; then
+    ARCH="$(uname -m)"
+    mkdir -p /usr/local/lib/docker/cli-plugins
+    curl -fsSL "https://github.com/docker/compose/releases/latest/download/docker-compose-linux-${ARCH}" \
+      -o /usr/local/lib/docker/cli-plugins/docker-compose
+    chmod +x /usr/local/lib/docker/cli-plugins/docker-compose
+  fi
 fi
 
 echo "==> [3/6] Baixando/atualizando o projeto em ${INSTALL_DIR}..."
