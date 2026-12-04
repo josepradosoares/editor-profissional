@@ -12,7 +12,7 @@ export { ensureLocaleDict } from './dictRegistry';
 
 export type Locale = 'pt' | 'zh' | 'en' | 'it' | 'ru' | 'ko' | 'th';
 
-export const ALL_LOCALES: readonly Locale[] = ['pt', 'zh', 'en', 'it', 'ru', 'ko', 'th'];
+export const ALL_LOCALES: readonly Locale[] = ['pt'];
 
 const STORAGE_KEY = 'cc.locale';
 const DOCUMENT_LANG: Record<Locale, string> = {
@@ -26,19 +26,7 @@ const DOCUMENT_LANG: Record<Locale, string> = {
 };
 
 function systemLocale(): Locale {
-  try {
-    const tag = String(navigator.language ?? '').toLowerCase();
-    if (tag.startsWith('pt')) return 'pt';
-    if (tag.startsWith('zh')) return 'zh';
-    if (tag.startsWith('it')) return 'it';
-    if (tag.startsWith('ru')) return 'ru';
-    if (tag.startsWith('ko')) return 'ko';
-    if (tag.startsWith('th')) return 'th';
-    if (tag.startsWith('en')) return 'en';
-    return 'pt';
-  } catch {
-    return 'pt';
-  }
+  return 'pt';
 }
 
 function readInitial(): Locale {

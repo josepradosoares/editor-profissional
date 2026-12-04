@@ -23,6 +23,7 @@ const McpGuideDialog = lazy(() => loadMcpGuideDialog().then((m) => ({ default: m
 export function LocaleToggle() {
   const t = useT();
   const locale = getLocale();
+  if (ALL_LOCALES.length <= 1) return null;
   const next = ALL_LOCALES[(ALL_LOCALES.indexOf(locale) + 1) % ALL_LOCALES.length]!;
   return (
     <button
